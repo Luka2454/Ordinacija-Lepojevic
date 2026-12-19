@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dental Centar – mobilni pregled</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#1c1519;color:#efe6ec;font:15px/1.5 'Figtree',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:20px;padding:28px 16px 40px;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{text-align:center}
+h1{margin:0;font-size:20px;font-weight:600}
+header p{margin:4px 0 0;color:#b9a9b4;font-size:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.bar button{font:inherit;font-size:14px;height:40px;padding:0 16px;border-radius:999px;border:1px solid #4a3a45;background:transparent;color:#efe6ec;cursor:pointer}
+.bar button[aria-pressed=true]{background:#8E3466;border-color:#8E3466}
+.bar button:focus-visible{outline:2px solid #EBB0C8;outline-offset:2px}
+.wrap{position:relative}
+.phone{position:relative;width:414px;height:868px;padding:12px;border-radius:64px;background:#0b0a0b;box-shadow:0 0 0 2px #3b3338,0 0 0 5px #151214,0 40px 90px -30px rgba(0,0,0,.8);transform-origin:top center}
+.phone::before,.phone::after{content:"";position:absolute;left:-7px;width:4px;border-radius:3px;background:#2a2428}
+.phone::before{top:180px;height:62px}.phone::after{top:256px;height:62px}
+.side{position:absolute;right:-7px;top:220px;width:4px;height:96px;border-radius:3px;background:#2a2428}
+.screen{position:relative;width:390px;height:844px;border-radius:52px;overflow:hidden;background:#fff}
+.status{position:absolute;inset:0 0 auto 0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0 34px;font-weight:600;font-size:16px;color:#111;background:#fff;z-index:2}
+.icons{display:flex;gap:6px;align-items:center}
+.island{position:absolute;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;z-index:3}
+iframe{position:absolute;top:50px;left:0;width:390px;height:794px;border:0;display:block}
+.home{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#111;z-index:3;opacity:.85;pointer-events:none}
+.note{color:#b9a9b4;font-size:13px;text-align:center;max-width:46ch;margin:0}
+</style>
+</head>
+<body>
+<header><h1>Dental Centar dr Lepojević · mobilna verzija</h1><p>Telefon ekrana 390 × 844 px (iPhone 14/15). Skrolujte i klikćite unutar telefona.</p></header>
+<div class="bar" role="group" aria-label="Veličina prikaza">
+<button type="button" id="real" aria-pressed="true">Prava veličina</button>
+<button type="button" id="fit" aria-pressed="false">Ceo telefon na ekranu</button>
+</div>
+<div class="wrap" id="wrap">
+<div class="phone" id="phone">
+<span class="side" aria-hidden="true"></span>
+<div class="screen">
+<div class="status" aria-hidden="true"><span>9:41</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#111"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M4 7a5.8 5.8 0 0 1 8 0"/><circle cx="8" cy="10" r="1" fill="#111"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#111" opacity=".4"/><rect x="2.5" y="2.5" width="19" height="8" rx="2" fill="#111"/><rect x="25" y="4.5" width="1.6" height="4" rx=".8" fill="#111" opacity=".4"/></svg></span></div>
+<span class="island" aria-hidden="true"></span>
+<iframe src="index.html" title="Mobilna verzija sajta Dental Centar"></iframe>
+<span class="home" aria-hidden="true"></span>
+</div>
+</div>
+</div>
+<p class="note">Mobilni prikaz · 390 × 844</p>
+<script>
+{
+const phone=document.getElementById('phone'),wrap=document.getElementById('wrap'),real=document.getElementById('real'),fit=document.getElementById('fit');
+let mode='real';
+function size(){
+  let s=1;
+  const availW=innerWidth-32,availH=innerHeight-170;
+  if(mode==='fit')s=Math.min(1,availH/868,availW/414);else s=Math.min(1,availW/414);
+  phone.style.transform=`scale(${s})`;
+  wrap.style.width=414*s+'px';wrap.style.height=868*s+'px';
+  real.setAttribute('aria-pressed',mode==='real');fit.setAttribute('aria-pressed',mode==='fit');
+}
+real.addEventListener('click',()=>{mode='real';size()});
+fit.addEventListener('click',()=>{mode='fit';size()});
+addEventListener('resize',size);size();
+}
+</script>
+</body>
+</html>

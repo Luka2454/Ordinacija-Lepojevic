@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://luka2454.github.io/Dental-Centar-Lepojevic/sitemap.xml
